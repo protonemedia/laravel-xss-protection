@@ -1,0 +1,22 @@
+packages:
+    - docs
+
+allowBuilds:
+    esbuild: true
+
+# VitePress v1 depends on Vite 5, which has no release patched for GHSA-587h-7wmj-h5pm; it builds on the patched
+# Vite 6.4 line, as the other docs sites do.
+overrides:
+    'vite@<6.4.4': '^6.4.6'
+
+peerDependencyRules:
+    allowAny:
+        - vite
+    allowedVersions:
+        vite: '*'
+
+# picomatch has no release patched for GHSA-fc5q-39xc-vjpf yet. Only the docs tooling uses it, with glob patterns from
+# this repository. Remove this once a patched version is out and the lockfile has it.
+auditConfig:
+    ignoreGhsas:
+        - GHSA-fc5q-39xc-vjpf

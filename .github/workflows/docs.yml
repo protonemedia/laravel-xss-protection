@@ -1,0 +1,101 @@
+name: docs
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build docs
+        run: pnpm docs:build
+
+  go:
+    name: Compile the Laravel Go examples
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: docs-examples/go
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: docs-examples/go/go.mod
+          cache-dependency-path: docs-examples/go/go.sum
+
+      # The module is fetched from GitHub, so the examples are checked against its newest code.
+      - name: Check that the module is public
+        id: module
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if git ls-remote https://github.com/protonemedia/laravel-go-xss-protection HEAD >/dev/null 2>&1; then
+              echo "public=true" >> "$GITHUB_OUTPUT"
+          else
+              echo "::warning::Skipped the Laravel Go examples, because github.com/protonemedia/laravel-go-xss-protection isn't public yet."
+          fi
+
+      - name: Use the newest module
+        if: steps.module.outputs.public == 'true'
+        run: go get github.com/protonemedia/laravel-go-xss-protection@main
+
+      - name: Compile the examples
+        if: steps.module.outputs.public == 'true'
+        run: go test ./...
+
+  rust:
+    name: Compile the Laravel Rust examples
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: docs-examples/rust
+
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache the build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: docs-examples/rust
+
+      - name: Compile the examples
+        run: cargo test --locked

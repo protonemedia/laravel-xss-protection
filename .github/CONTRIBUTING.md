@@ -44,7 +44,7 @@ If the project maintainer has any additional requirements, you will find them li
 
 - **Add tests!** - Your patch won't be accepted if it doesn't have tests.
 
-- **Document any change in behaviour** - Make sure the `README.md` and any other relevant documentation are kept up-to-date.
+- **Document any change in behaviour** - Make sure the pages in `docs/` are kept up-to-date. The docs cover Laravel PHP, Laravel Rust, and Laravel Go, and the projects in `docs-examples/` compile their Go and Rust examples. A line that starts with `# ` in a Go or Rust example compiles with the example but is hidden on the docs site.
 
 - **Consider our release cycle** - We try to follow [SemVer v2.0.0](https://semver.org/). Randomly breaking public APIs is not an option.
 

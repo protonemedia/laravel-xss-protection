@@ -8,6 +8,11 @@
 /phpunit.xml.dist   export-ignore
 /art                export-ignore
 /docs               export-ignore
+/docs-examples      export-ignore
+/package.json       export-ignore
+/pnpm-lock.yaml     export-ignore
+/pnpm-workspace.yaml export-ignore
+/wrangler.jsonc     export-ignore
 /tests              export-ignore
 /.editorconfig      export-ignore
 /.php_cs.dist.php   export-ignore
