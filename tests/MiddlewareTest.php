@@ -217,3 +217,15 @@ it('can skip a key by a callback', function () {
     expect($request->input('allow'))->toBe('test<script>script</script>');
     expect($request->input('nested.allowed'))->toBe('test<script>script</script>');
 });
+
+it('leaves text with a less-than sign before a line break alone', function () {
+    $request = Request::createFromGlobals()->merge([
+        'key' => "a < b\nsecond line",
+    ]);
+
+    /** @var XssCleanInput $middleware */
+    $middleware = app(XssCleanInput::class);
+    $middleware->handle($request, fn ($request) => $request);
+
+    expect($request->input('key'))->toBe("a < b\nsecond line");
+});

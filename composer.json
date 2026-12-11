@@ -19,11 +19,7 @@
         "php": "^8.3|^8.4|^8.5|^8.6",
         "illuminate/contracts": "^12.40|^13.0",
         "spatie/laravel-package-tools": "^1.9.2",
-        "voku/anti-xss": "~4.1.42",
-        "voku/portable-ascii": "~2.0.0"
-    },
-    "replace": {
-        "voku/portable-utf8": "6.0.99"
+        "voku/anti-xss": "~4.1.50"
     },
     "require-dev": {
         "laravel/pint": "^1.14",
@@ -36,12 +32,8 @@
     "autoload": {
         "psr-4": {
             "ProtoneMedia\\LaravelXssProtection\\": "src",
-            "ProtoneMedia\\LaravelXssProtection\\Database\\Factories\\": "database/factories",
-            "voku\\helper\\": "vendor-lib/voku/helper"
-        },
-        "files": [
-            "vendor-lib/voku/bootstrap.php"
-        ]
+            "ProtoneMedia\\LaravelXssProtection\\Database\\Factories\\": "database/factories"
+        }
     },
     "autoload-dev": {
         "psr-4": {
