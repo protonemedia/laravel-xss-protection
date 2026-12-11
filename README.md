@@ -4,10 +4,9 @@
 [![run-tests](https://github.com/protonemedia/laravel-xss-protection/actions/workflows/run-tests.yml/badge.svg)](https://github.com/protonemedia/laravel-xss-protection/actions/workflows/run-tests.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/protonemedia/laravel-xss-protection.svg?style=flat-square)](https://packagist.org/packages/protonemedia/laravel-xss-protection)
 
-Laravel Middleware to protect your app against Cross-site scripting (XSS). It sanitizes request input by utilising the [voku/anti-xss](https://github.com/voku/anti-xss) package, and it can sanatize [Blade echo statements](https://laravel.com/docs/8.x/blade#displaying-data) as well. This package was inspired by the [Security Core](https://github.com/GrahamCampbell/Security-Core) package.
+Laravel XSS Protection is middleware that protects your application against cross-site scripting (XSS). It sanitizes request input with the cleaning rules of [voku/anti-xss](https://github.com/voku/anti-xss), and it strips Blade echo statements such as `{{ $name }}` from input as well. The package supports Laravel PHP, [Laravel Rust](https://github.com/protonemedia/laravel-rust-xss-protection), and [Laravel Go](https://github.com/protonemedia/laravel-go-xss-protection). This package was inspired by the [Security Core](https://github.com/GrahamCampbell/Security-Core) package.
 
-* PHP 8.3 and higher
-* Laravel 12 and higher
+You may find the documentation at [https://protone.media/open-source-docs/laravel-xss-protection](https://protone.media/open-source-docs/laravel-xss-protection).
 
 ## Sponsor Us
 
@@ -17,107 +16,13 @@ Laravel Middleware to protect your app against Cross-site scripting (XSS). It sa
 
 ## Installation
 
-You can install the package via composer:
+The package requires PHP 8.3 or higher and Laravel 12 or higher. Install it with Composer:
 
 ```bash
 composer require protonemedia/laravel-xss-protection
 ```
 
-You may publish the config file with:
-
-```bash
-php artisan vendor:publish --tag="xss-protection-config"
-```
-
-## Middleware Usage
-
-You may use the `ProtoneMedia\LaravelXssProtection\Middleware\XssCleanInput` middleware in the route that handles the form submission.
-
-```php
-use App\Http\Controllers\CreateAccountController;
-use ProtoneMedia\LaravelXssProtection\Middleware\XssCleanInput;
-
-Route::post('account', CreateAccountController::class)->middleware(XssCleanInput::class);
-```
-
-If your app has a lot of forms handled by many different controllers, you could opt to register it as global middleware.
-
-```php
-// inside app\Http\Kernel.php
-
-protected $middleware = [
-   // ...
-   \ProtoneMedia\LaravelXssProtection\Middleware\XssCleanInput::class,
-];
-```
-
-If you register the middleware globally, you may exclude requests by using the static `skipWhen` method. You can add a callback to interact with the request:
-
-```php
-XssCleanInput::skipWhen(function (Request $request) {
-    return $request->is('admin.*');
-});
-```
-
-You can also exclude keys by using the static `skipKeyWhen` method. This also allows you to interact with the value and request.
-
-```php
-XssCleanInput::skipKeyWhen(function (string $key, $value, Request $request) {
-    return in_array($key, [
-        'current_password',
-        'password',
-        'password_confirmation',
-    ]);
-});
-```
-
-## Configuration
-
-### File uploads
-
-By default, the middleware allows file uploads. However, you may disallow file uploads by changing the `middleware.allow_file_uploads` configuration key to `false`.
-
-### Blade echo statements
-
-By default, the middleware sanitizes [Blade echo statements](https://laravel.com/docs/8.x/blade#displaying-data) like `{{ $name }}`, `{{{ $name }}}`, and `{!! $name !!}`. You may allow echo statements by changing the `middleware.allow_blade_echoes` configuration key to `true`.
-
-### Completely replace malicious input
-
-By default, the middleware transforms malicious input to `null`. You may configure the middleware to only transform the malicious part by setting the `middleware.completely_replace_malicious_input` configuration key to `false`. That way, an input string like `hey <script>alert('laravel')</script>` will be transformed to `hey` instead of `null`.
-
-### Terminate request
-
-Instead of transforming malicious input, you may configure the middleware to terminate the request whenever anything malicious has been found. You may do this by setting the `middleware.terminate_request_on_malicious_input` to `true`, which will throw an `HttpException` with status code 403.
-
-### Dispatch event
-
-You may configure the middleware to dispatch an event whenever malicious input has been found. Setting the `middleware.dispatch_event_on_malicious_input` to `true` will dispatch an `ProtoneMedia\LaravelXssProtection\Events\MaliciousInputFound` event with the sanitized keys, the original request and the sanitized request.
-
-```php
-use Illuminate\Support\Facades\Event;
-use ProtoneMedia\LaravelXssProtection\Events\MaliciousInputFound;
-
-Event::listen(function (MaliciousInputFound $event) {
-    $event->sanitizedKeys;
-    $event->originalRequest;
-    $event->sanitizedRequest;
-});
-```
-
-### Additional configuration for `voku/anti-xss`
-
-As of version 1.6.0, you may provide additional configuration for the `voku/anti-xss` package. You may do this by filling the `middleware.anti_xss` key.
-
-```php
-'anti_xss' => [
-    'evil' => [
-        'attributes' => ['href'],
-        'tags' => ['video'],
-    ],
-
-    'replacement' => '*redacted*',
-]
-```
+Then add the `XssCleanInput` middleware to the routes that handle forms, as the [middleware guide](https://protone.media/open-source-docs/laravel-xss-protection/usage/middleware) describes.
 
 ## Changelog
 
@@ -126,7 +31,7 @@ Please see [CHANGELOG](CHANGELOG.md) for more information about what has changed
 ## Testing
 
 ```bash
-$ composer test
+composer test
 ```
 
 ## Contributing

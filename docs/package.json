@@ -1,0 +1,17 @@
+{
+    "name": "laravel-xss-protection-docs",
+    "private": true,
+    "scripts": {
+        "docs:dev": "vitepress dev",
+        "docs:build": "inertiaui-vitepress-build --redirects .vitepress/redirects",
+        "docs:preview": "vitepress preview"
+    },
+    "dependencies": {
+        "@inertiaui/docs-theme": "github:inertiaui/docs-theme#main",
+        "@tailwindcss/vite": "^4.3.0",
+        "tailwindcss": "^4.3.0",
+        "vitepress": "^1.6.4",
+        "vitepress-plugin-llms": "^1.13.3",
+        "vue": "^3.5.0"
+    }
+}

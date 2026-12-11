@@ -1,0 +1,15 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "laravel-xss-protection-docs",
+    "compatibility_date": "2026-11-15",
+    "assets": {
+        "directory": "docs/dist",
+        "not_found_handling": "404-page",
+    },
+    "routes": [
+        {
+            "pattern": "protone.media/open-source-docs/laravel-xss-protection*",
+            "zone_name": "protone.media",
+        },
+    ],
+}

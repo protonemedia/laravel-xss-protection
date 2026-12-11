@@ -1,0 +1,4 @@
+# The sibling framework declares this registry even for its local path dependencies.
+[registries.pilot]
+index = "sparse+https://pilot.laravel.cloud/cargo/index/"
+credential-provider = "cargo:token"

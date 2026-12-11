@@ -1,0 +1,19 @@
+# Compiles the Laravel Rust examples in docs/ against the published crate.
+[package]
+name = "laravel-xss-protection-docs-examples"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[dev-dependencies]
+laravel = { package = "laravel-rust", version = "0.3", default-features = false }
+laravel-xss-protection = "=0.2.0-beta.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tracing = "0.1"
+
+# The cleaner's patterns are large; optimizing the regex crates keeps the build fast.
+[profile.dev.package.regex-automata]
+opt-level = 3
