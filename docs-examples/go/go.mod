@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/protonemedia/laravel-go-xss-protection v0.0.0-20261211185334-803e87f0fcf5
-	go.laravel.com v0.3.0
+	go.laravel.com v0.5.0
 )
 
 require (

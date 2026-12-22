@@ -8,7 +8,7 @@ description: The PHP and Laravel versions, the Rust and Laravel Rust versions, a
 | | Laravel PHP | Laravel Rust | Laravel Go |
 | --- | --- | --- | --- |
 | Language | PHP 8.3 through 8.x | Rust 1.99 and higher, edition 2024 | Go 1.27 and higher |
-| Framework | Laravel 12.40 or later in 12.x, or 13.x | Laravel Rust 0.3 | Laravel Go 0.3 |
+| Framework | Laravel 12.40 or later in 12.x, or 13.x | Laravel Rust 0.3 | Laravel Go 0.4 or 0.5 |
 | Package | `protonemedia/laravel-xss-protection` | `laravel-xss-protection` | `github.com/protonemedia/laravel-go-xss-protection` |
 | Cleaning rules | [voku/anti-xss](https://github.com/voku/anti-xss) `~4.1.50` | [voku/anti-xss](https://github.com/voku/anti-xss) 4.1.50, built into the crate | [voku/anti-xss](https://github.com/voku/anti-xss) 4.1.50, built into the module |
 
@@ -25,7 +25,7 @@ On Laravel Rust, the crate is in beta, at version 0.2.0-beta.2, like Laravel Rus
 laravel-xss-protection = "=0.2.0-beta.2"
 ```
 
-On Laravel Go, the module is in beta, at version v0.1.0-beta.1, like Laravel Go itself, which is at version 0.3. The same applies until the module reaches 1.0. Go records the exact version in your application's `go.mod` file, so an upgrade only happens when you run `go get` with a newer version:
+On Laravel Go, the module is in beta, at version v0.1.0-beta.1, like Laravel Go itself, which is at version 0.5. The same applies until the module reaches 1.0. Go records the exact version in your application's `go.mod` file, so an upgrade only happens when you run `go get` with a newer version:
 
 ```text
 require github.com/protonemedia/laravel-go-xss-protection v0.1.0-beta.1

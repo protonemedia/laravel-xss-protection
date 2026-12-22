@@ -177,7 +177,7 @@ On Laravel Rust, the event holds the input before and after cleaning, without fi
 | `path` | `String` | The request path, such as `/comments` |
 | `ip` | `IpAddr` | The client's IP address, or `0.0.0.0` when it's unknown |
 
-On Laravel Go, the event holds the same input and request details, in the fields `SanitizedKeys`, `OriginalInput`, `SanitizedInput`, `Method`, `Path`, and `IP`. The input maps are `map[string]any`, the IP address is a `string`, and the sanitized keys are sorted, because Go's maps have no order.
+On Laravel Go, the event holds the same input and request details, in the fields `SanitizedKeys`, `OriginalInput`, `SanitizedInput`, `Method`, `Path`, and `IP`. The input maps are `map[string]any`, the IP address is a `string`, and the sanitized keys are sorted, because Go's maps have no order. A JSON body that's a list or a single value sits in the input maps under the keys `0`, `1`, and so on.
 
 Both input maps hold the password fields as the request sent them. The event's `Debug` output prints the top-level `password`, `password_confirmation`, and `current_password` values as `[redacted]`, so logging the event with `{:?}` keeps them out of your logs. On Laravel Go, the event's `String` and `LogValue` methods do the same for `fmt` and `log/slog`.
 
