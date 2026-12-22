@@ -46,10 +46,10 @@ pub fn configure() -> ApplicationBuilder {
 For Laravel Go, add the module with `go get`, naming the version:
 
 ```bash
-go get github.com/protonemedia/laravel-go-xss-protection@v0.1.0-beta.1
+go get github.com/protonemedia/laravel-go-xss-protection@v0.1.0-beta.2
 ```
 
-The module works with Laravel Go 0.3 and Go 1.27 or higher. Then list the package in the `Options` function of your application's `bootstrap/app.go` file, and run `go mod tidy`, because `go get` lists the module as `// indirect` in `go.mod` until your code imports it:
+The module works with Laravel Go 0.4 or 0.5 and Go 1.27 or higher. Then list the package in the `Options` function of your application's `bootstrap/app.go` file, and run `go mod tidy`, because `go get` lists the module as `// indirect` in `go.mod` until your code imports it:
 
 ```go
 package bootstrap

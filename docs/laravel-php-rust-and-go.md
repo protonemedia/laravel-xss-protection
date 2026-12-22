@@ -11,8 +11,8 @@ Laravel XSS Protection supports Laravel PHP, Laravel Rust, and Laravel Go, and e
 
 | Area | Laravel PHP | Laravel Rust | Laravel Go |
 | --- | --- | --- | --- |
-| [Release status](/requirements#beta) | Stable, at version 1.x. | Beta, at version 0.3.0-beta.1. The API may change in any 0.x release. | Beta, at version v0.1.0-beta.1. The API may change in any 0.x release. |
-| [Installation](/installation) | `composer require protonemedia/laravel-xss-protection`. Laravel discovers the service provider. | `cargo add laravel-xss-protection@0.3.0-beta.1`, and register `XssProtectionServiceProvider` in `src/app.rs`. | `go get github.com/protonemedia/laravel-go-xss-protection@v0.1.0-beta.1`, and list `xssprotection.New()` in the `Packages` of `bootstrap/app.go`. |
+| [Release status](/requirements#beta) | Stable, at version 1.x. | Beta, at version 0.3.0-beta.1. The API may change in any 0.x release. | Beta, at version v0.1.0-beta.2. The API may change in any 0.x release. |
+| [Installation](/installation) | `composer require protonemedia/laravel-xss-protection`. Laravel discovers the service provider. | `cargo add laravel-xss-protection@0.3.0-beta.1`, and register `XssProtectionServiceProvider` in `src/app.rs`. | `go get github.com/protonemedia/laravel-go-xss-protection@v0.1.0-beta.2`, and list `xssprotection.New()` in the `Packages` of `bootstrap/app.go`. |
 | [Configuration](/installation#configuration) | The `config/xss-protection.php` file, with the package's defaults until you publish and edit it. | The `XssProtection` section, changed in `with_config` or with `XSS_PROTECTION_*` environment variables. Builder methods on the middleware override it for one registration. | The `Config` struct, changed in functions passed to `xssprotection.New` or with `XSS_PROTECTION_*` environment variables. The middleware's `Configure` field overrides it for one registration. |
 | [Testing](/testing) | `composer test` runs the package's Pest tests. | `cargo test` runs the package's tests. | `go test ./...` runs the package's tests. |
 

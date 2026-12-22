@@ -25,10 +25,10 @@ On Laravel Rust, the crate is in beta, at version 0.3.0-beta.1, like Laravel Rus
 laravel-xss-protection = "=0.3.0-beta.1"
 ```
 
-On Laravel Go, the module is in beta, at version v0.1.0-beta.1, like Laravel Go itself, which is at version 0.5. The same applies until the module reaches 1.0. Go records the exact version in your application's `go.mod` file, so an upgrade only happens when you run `go get` with a newer version:
+On Laravel Go, the module is in beta, at version v0.1.0-beta.2, like Laravel Go itself, which is at version 0.5. The same applies until the module reaches 1.0. Go records the exact version in your application's `go.mod` file, so an upgrade only happens when you run `go get` with a newer version:
 
 ```text
-require github.com/protonemedia/laravel-go-xss-protection v0.1.0-beta.1
+require github.com/protonemedia/laravel-go-xss-protection v0.1.0-beta.2
 ```
 
 ## Dependencies {#php-8-4-compatibility}
