@@ -3,7 +3,7 @@ module app
 go 1.27
 
 require (
-	github.com/protonemedia/laravel-go-xss-protection v0.0.0-20261211185334-803e87f0fcf5
+	github.com/protonemedia/laravel-go-xss-protection v0.1.0-beta.2
 	go.laravel.com v0.5.0
 )
 

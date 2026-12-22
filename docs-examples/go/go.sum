@@ -45,8 +45,8 @@ github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsRe
 github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=
 github.com/ncruces/go-strftime v1.1.0 h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL47Hk=
 github.com/ncruces/go-strftime v1.1.0/go.mod h1:yVaq7iwCN09vHRrKBrrflXT0M9tTMG2KmZ9Fj7xeG/g=
-github.com/protonemedia/laravel-go-xss-protection v0.0.0-20261211185334-803e87f0fcf5 h1:GzduwrS/8eUVYK0oVe/8lOGXa270kprVWBaZSJHqgRQ=
-github.com/protonemedia/laravel-go-xss-protection v0.0.0-20261211185334-803e87f0fcf5/go.mod h1:DkHgTv8wSbCiFjpas+d8h3vpiDNb0tW2NAWeTwjkbFQ=
+github.com/protonemedia/laravel-go-xss-protection v0.1.0-beta.2 h1:Vo/Ng7eHfhui7GJsb0enEKr5TH/sY52NvAB+G4M06DQ=
+github.com/protonemedia/laravel-go-xss-protection v0.1.0-beta.2/go.mod h1:AmfuPThJVb4mi9Fcm/b71+niHaq+0GbD23KKpw59428=
 github.com/redis/go-redis/v9 v9.23.0 h1:/TTVdJa8BRNsybwwGGnmiYktHNlUXtbOQxlWpHBPL3s=
 github.com/redis/go-redis/v9 v9.23.0/go.mod h1:EWP2UUk+XDaI1s5nQB5mablZN6vccXlmBQTyfnF87D0=
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=

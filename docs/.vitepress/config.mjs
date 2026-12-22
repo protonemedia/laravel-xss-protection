@@ -34,7 +34,7 @@ const SITE_DESCRIPTION =
     'Middleware for Laravel PHP, Laravel Rust, and Laravel Go that sanitizes request input against cross-site scripting (XSS) and strips template tags from it.'
 const OG_IMAGE = 'https://inertiaui.com/socialcard.jpeg'
 const TWITTER_HANDLE = '@pascalbaljet'
-const ARTICLE_DEPENDENCIES = 'PHP 8.3+ with Laravel 12 or 13, Rust 1.99+ with Laravel Rust 0.5, or Go 1.27+ with Laravel Go 0.3'
+const ARTICLE_DEPENDENCIES = 'PHP 8.3+ with Laravel 12 or 13, Rust 1.99+ with Laravel Rust 0.5, or Go 1.27+ with Laravel Go 0.4 or 0.5'
 
 // `inertiaUiHead` adds an analytics script to production builds. Analytics stay off unless DOCS_ANALYTICS=1, so
 // local builds and previews make no tracking requests. Google Fonts are a third-party request too, so they're
