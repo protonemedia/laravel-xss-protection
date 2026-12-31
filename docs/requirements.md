@@ -7,10 +7,10 @@ description: The PHP and Laravel versions, the Rust and Laravel Rust versions, a
 
 | | Laravel PHP | Laravel Rust | Laravel Go |
 | --- | --- | --- | --- |
-| Language | PHP 8.3 through 8.x | Rust 1.99 and higher, edition 2024 | Go 1.27 and higher |
+| Language | PHP 8.2 through 8.x for Laravel 12, PHP 8.3 through 8.x for Laravel 13 | Rust 1.99 and higher, edition 2024 | Go 1.27 and higher |
 | Framework | Laravel 12.40 or later in 12.x, or 13.x | Laravel Rust 0.7 | Laravel Go 0.4 through 0.7 |
 | Package | `protonemedia/laravel-xss-protection` | `laravel-xss-protection` | `github.com/protonemedia/laravel-go-xss-protection` |
-| Cleaning rules | [voku/anti-xss](https://github.com/voku/anti-xss) `~4.1.50` | [voku/anti-xss](https://github.com/voku/anti-xss) 4.1.50, built into the crate | [voku/anti-xss](https://github.com/voku/anti-xss) 4.1.50, built into the module |
+| Cleaning rules | [voku/anti-xss](https://github.com/voku/anti-xss) `~4.2.6` | [voku/anti-xss](https://github.com/voku/anti-xss) 4.1.50, built into the crate | [voku/anti-xss](https://github.com/voku/anti-xss) 4.1.50, built into the module |
 
 ## Release Status {#beta}
 
